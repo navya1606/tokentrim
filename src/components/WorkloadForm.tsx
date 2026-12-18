@@ -2,6 +2,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { calculateCurrentCost } from "@/lib/costEngine";
+import { validateWorkload } from "@/lib/workload";
+import { getModelsByProvider, PRICING_SOURCES } from "@/lib/models";
 
 type Workload = {
   id: string;
@@ -16,14 +19,7 @@ type Workload = {
   batch: string;
 };
 
-const providers = [
-  "OpenAI",
-  "Anthropic",
-  "Google Gemini",
-  "Mistral",
-  "DeepSeek",
-  "Groq",
-];
+const providers = Object.keys(PRICING_SOURCES);
 
 const tasks = [
   "Chat",
@@ -92,7 +88,24 @@ export default function WorkloadForm() {
                 keys.every((key) => typeof item[key] === "string")
             )
           ) {
-            setWorkloads(parsed);
+            setWorkloads(
+              parsed.map((item: Workload) => {
+                const provider = providers.includes(item.provider)
+                  ? item.provider
+                  : "OpenAI";
+
+                const validModel = getModelsByProvider(provider).find(
+                  (model) => model.id === item.model ||
+                    model.name === item.model
+                );
+
+                return {
+                  ...item,
+                  provider,
+                  model: validModel?.id ?? "",
+                };
+              })
+            );
           }
         }
       } catch {
@@ -118,7 +131,38 @@ export default function WorkloadForm() {
     }
   }, [workloads, restored]);
 
-function update(
+const [showEstimate, setShowEstimate] = useState(false);
+
+  const checks = showEstimate
+    ? workloads.map(validateWorkload)
+    : [];
+
+  const errors = checks.flatMap((result, index) =>
+    result.success
+      ? []
+      : result.error.issues.map(
+          (issue) => `Workload ${index + 1}: ${issue.path.join(".")} - ${issue.message}`
+        )
+  );
+
+  const monthlyCosts =
+    showEstimate && errors.length === 0
+      ? checks.map((result) =>
+          result.success ? calculateCurrentCost(result.data) : 0
+        )
+      : [];
+
+  const totalCost = monthlyCosts.reduce(
+    (sum, cost) => sum + cost, 0
+  );
+
+  const currency = (amount: number) =>
+    new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    }).format(amount);
+
+  function update(
     id: string,
     field: Exclude<keyof Workload, "id">,
     value: string
@@ -187,14 +231,20 @@ function update(
 
             <label className="text-sm font-medium">
               Current AI Model
-              <input
+              <select
                 className={inputStyle}
                 value={workload.model}
-                placeholder="Enter model name"
                 onChange={(e) =>
                   update(workload.id, "model", e.target.value)
                 }
-              />
+              >
+                <option value="">Select AI model</option>
+                {getModelsByProvider(workload.provider).map((model) => (
+                  <option key={model.id} value={model.id}>
+                    {model.name}
+                  </option>
+                ))}
+              </select>
             </label>
 
             {numericFields.map((field) => (
@@ -268,7 +318,75 @@ function update(
       >
         + Add another workload
       </button>
+    <div className="mt-6">
+        <button
+          type="button"
+          onClick={() => setShowEstimate(true)}
+          className="rounded-xl bg-emerald-700 px-8 py-4 font-semibold text-white hover:bg-emerald-800"
+        >
+          Calculate current cost
+        </button>
+      </div>
+
+      {showEstimate && errors.length > 0 && (
+        <div
+          role="alert"
+          className="mt-6 rounded-xl border border-red-200 bg-red-50 p-5 text-red-800"
+        >
+          <h3 className="font-semibold">Correct your workload inputs</h3>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            {errors.map((error, index) => (
+              <li key={index}>{error}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {showEstimate && errors.length === 0 && (
+        <div
+          aria-live="polite"
+          className="mt-8 rounded-2xl border border-slate-200 bg-white p-8"
+        >
+          <h3 className="text-2xl font-bold">Current cost estimate</h3>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl bg-emerald-50 p-6">
+              <p className="text-sm text-slate-600">Monthly spend</p>
+              <p className="mt-2 text-4xl font-bold text-emerald-700">
+                {currency(totalCost)}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-slate-50 p-6">
+              <p className="text-sm text-slate-600">Annual spend</p>
+              <p className="mt-2 text-4xl font-bold">
+                {currency(totalCost * 12)}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 space-y-3">
+            {monthlyCosts.map((cost, index) => (
+              <div
+                key={workloads[index].id}
+                className="flex justify-between border-b border-slate-100 py-3"
+              >
+                <span>Workload {index + 1}</span>
+                <strong>{currency(cost)}/month</strong>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-4 text-sm text-slate-500">
+            Estimated at standard list prices before caching,
+            batch processing or other optimizations.
+          </p>
+        </div>
+      )}
+
     </section>
   );
 }
+
+
 
