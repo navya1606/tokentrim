@@ -40,24 +40,118 @@ File: tests/intake.test.ts
 
 Date: 2026-12-20
 
-- Total tests: 16
-- Passed: 16
-- Failed: 0
-- Duration: approximately 1.36 seconds
+| Metric | Result |
+|---|---|
+| Total automated tests | 16 |
+| Passed | 16 |
+| Failed | 0 |
+| Skipped | 0 |
+| ESLint | Pass |
+| TypeScript | Pass |
 
-## Manual Browser Tests
+## Continuous Integration
 
-A GPT-6.2 Sol chat workload costing $520 per month
-was optimized to approximately $29.83 per month.
+GitHub Actions runs the following checks on pushes
+and pull requests targeting the main branch.
 
-Estimated annual savings: $5,882.09.
+- Dependency installation using npm ci
+- ESLint
+- Next.js route type generation
+- TypeScript validation
+- Automated test suite
 
-Gemini successfully extracted workload information
-from a plain-English description. The response
-identified the provider as inferred and returned
-null for unknown fields.
+The latest verified workflow passed on commit 81631be.
+
+## Manual Integration Tests
+
+| Feature | Verification | Result |
+|---|---|---|
+| Workload persistence | Refresh browser and retain values | Pass |
+| AI extraction | Convert natural language into workload fields | Pass |
+| Missing information | Return null for unknown fields | Pass |
+| Input validation | Reject batch percentage above 100 | Pass |
+| Report storage | Verify saved report in Supabase | Pass |
+| Report sharing | Generate and open unique report URL locally | Pass |
+| Lead capture | Verify contact record in Supabase | Pass |
+| Email delivery | Receive report at registered test address | Pass |
+| Rate limiting | Fourth lead request returns HTTP 429 | Pass |
+| High savings CTA | Display Meterline consultation option | Pass |
+| Low savings CTA | Display price-drop registration option | Pass |
+| Open Graph preview | Render dynamic savings image locally | Pass |
+| Mobile layout | Inspect calculator and results at 400px | Pass |
+
+## Reference Calculation
+
+The following workload provides a reproducible
+example of the optimization engine.
+
+| Input | Value |
+|---|---|
+| Provider | OpenAI |
+| Model | GPT-6.2 Sol |
+| Monthly requests | 40,000 |
+| Average input tokens | 4,000 |
+| Average output tokens | 500 |
+| Repeated prompt | 60% |
+| Batch eligibility | 20% |
+| Task | Chat |
+| Quality | Good enough is fine |
+
+### Expected results
+
+| Metric | Expected value |
+|---|---|
+| Current monthly cost | $520.00 |
+| Current annual cost | $6,240.00 |
+| Recommended model | Mistral 5 Flash |
+| Optimized monthly cost | $29.83 |
+| Estimated annual savings | $5,882.09 |
+| Estimated reduction | 94.3% |
+
+Calculations retain full precision internally.
+Currency values are rounded for display.
+
+These results are estimates based on the project's
+pricing registry and optimization assumptions.
+
+## Additional Scenario Testing
+
+Changing repeated prompt usage from 60% to 40%
+produced a different recommendation.
+
+The optimizer selected Qwen3.8 Flash at $33.40
+per month, demonstrating that recommendations depend
+on workload characteristics.
+
+## Rate Limiting Verification
+
+Four consecutive requests containing an empty JSON
+object were submitted to the local leads endpoint.
+
+| Request | HTTP status |
+|---|---|
+| 1 | 400 |
+| 2 | 400 |
+| 3 | 400 |
+| 4 | 429 |
+
+The first three requests failed input validation.
+The fourth was blocked by the Supabase-backed limiter.
+
+## Mobile Verification
+
+Chrome DevTools responsive mode was used at a
+400-pixel viewport width.
+
+The landing page, workload inputs, savings cards
+and model alternatives table were visually inspected.
 
 ## Remaining Verification
 
-Production rate limiting, email delivery, report
-sharing and deployed application checks remain pending.
+- Production deployment and live API testing
+- Email delivery to external recipients
+- Production IP-based rate limiting
+- AI extraction daily budget enforcement
+- Lighthouse performance and accessibility scores
+- Social previews on deployed report URLs
+- Additional device and browser compatibility checks
