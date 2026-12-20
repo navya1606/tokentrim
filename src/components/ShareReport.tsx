@@ -1,6 +1,8 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import LeadForm from "@/components/LeadForm";
+import { optimizeWorkload } from "@/lib/optimizer";
 import type { ValidWorkload } from "@/lib/workload";
 
 type Props = {
@@ -13,27 +15,52 @@ export default function ShareReport({ workloads }: Props) {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const reportPromise = useRef<Promise<string> | null>(null);
+
+  const monthlySavings = workloads.reduce(
+    (sum, workload) =>
+      sum + optimizeWorkload(workload).recommendedPlan.monthlySavings,
+    0
+  );
+
+  async function createReport(): Promise<string> {
+    const response = await fetch("/api/reports", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ workloads }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.reportId) {
+      throw new Error("Unable to save report.");
+    }
+
+    return data.reportId;
+  }
+
+  function getReportId(): Promise<string> {
+    if (!reportPromise.current) {
+      reportPromise.current = createReport().catch((error) => {
+        reportPromise.current = null;
+        throw error;
+      });
+    }
+
+    return reportPromise.current;
+  }
+
   async function generateReport() {
     setLoading(true);
     setError("");
 
     try {
-      const response = await fetch("/api/reports", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ workloads }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.reportId) {
-        throw new Error("Unable to save report.");
-      }
+      const reportId = await getReportId();
 
       setReportUrl(
-        `${window.location.origin}/report/${data.reportId}`
+        `${window.location.origin}/report/${reportId}`
       );
     } catch {
       setError("Unable to generate report. Please try again.");
@@ -55,7 +82,13 @@ export default function ShareReport({ workloads }: Props) {
   }
 
   return (
-    <section className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+    <>
+      <LeadForm
+        getReportId={getReportId}
+        monthlySavings={monthlySavings}
+      />
+
+      <section className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
       <h3 className="text-2xl font-bold text-slate-900">
         Share your savings report
       </h3>
@@ -116,5 +149,7 @@ export default function ShareReport({ workloads }: Props) {
         </p>
       )}
     </section>
+    </>
   );
 }
+
