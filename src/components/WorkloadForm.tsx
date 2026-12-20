@@ -1,6 +1,7 @@
 ﻿
 "use client";
 
+import OptimizationResults from "@/components/OptimizationResults";
 import { useEffect, useState } from "react";
 import { calculateCurrentCost } from "@/lib/costEngine";
 import { validateWorkload } from "@/lib/workload";
@@ -324,7 +325,7 @@ const [showEstimate, setShowEstimate] = useState(false);
           onClick={() => setShowEstimate(true)}
           className="rounded-xl bg-emerald-700 px-8 py-4 font-semibold text-white hover:bg-emerald-800"
         >
-          Calculate current cost
+          Calculate savings
         </button>
       </div>
 
@@ -384,9 +385,19 @@ const [showEstimate, setShowEstimate] = useState(false);
         </div>
       )}
 
-    </section>
+    
+      {showEstimate && errors.length === 0 && (
+        <OptimizationResults
+          workloads={workloads.flatMap((workload) => {
+            const parsed = validateWorkload(workload);
+            return parsed.success ? [parsed.data] : [];
+          })}
+        />
+      )}
+</section>
   );
 }
+
 
 
 
