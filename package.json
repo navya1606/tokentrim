@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test tests/costEngine.test.ts",
+    "test": "tsx --test tests/costEngine.test.ts tests/intake.test.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

@@ -2,12 +2,15 @@
 "use client";
 
 import OptimizationResults from "@/components/OptimizationResults";
+import IntakeBox from "@/components/IntakeBox";
+import { INTAKE_FIELDS, type ExtractedWorkload } from "@/lib/intake";
 import { useEffect, useState } from "react";
 import { calculateCurrentCost } from "@/lib/costEngine";
 import { validateWorkload } from "@/lib/workload";
 import { getModelsByProvider, PRICING_SOURCES } from "@/lib/models";
 
 type Workload = {
+  inferred?: ExtractedWorkload["inferred"];
   id: string;
   provider: string;
   model: string;
@@ -91,7 +94,7 @@ export default function WorkloadForm() {
           ) {
             setWorkloads(
               parsed.map((item: Workload) => {
-                const provider = providers.includes(item.provider)
+                const provider = providers.includes(item.provider) || item.provider === ""
                   ? item.provider
                   : "OpenAI";
 
@@ -104,6 +107,7 @@ export default function WorkloadForm() {
                   ...item,
                   provider,
                   model: validModel?.id ?? "",
+                  inferred: Array.isArray(item.inferred) ? item.inferred.filter((field) => INTAKE_FIELDS.includes(field)) : [],
                 };
               })
             );
@@ -165,7 +169,7 @@ const [showEstimate, setShowEstimate] = useState(false);
 
   function update(
     id: string,
-    field: Exclude<keyof Workload, "id">,
+    field: Exclude<keyof Workload, "id" | "inferred">,
     value: string
   ) {
     setWorkloads((previous) =>
@@ -174,6 +178,7 @@ const [showEstimate, setShowEstimate] = useState(false);
           ? {
               ...workload,
               [field]: value,
+              inferred: workload.inferred?.filter((item) => item !== field && (field !== "provider" || item !== "model")),
               ...(field === "provider" ? { model: "" } : {}),
             }
           : workload
@@ -181,6 +186,26 @@ const [showEstimate, setShowEstimate] = useState(false);
     );
   }
 
+
+  function applyExtracted(items: ExtractedWorkload[]) {
+    setWorkloads(
+      items.map((item) => ({
+        id: crypto.randomUUID(),
+        provider: item.provider ?? "",
+        model: item.model ?? "",
+        requests: String(item.requests ?? ""),
+        inputTokens: String(item.inputTokens ?? ""),
+        outputTokens: String(item.outputTokens ?? ""),
+        task: item.task ?? "",
+        quality: item.quality ?? "",
+        caching: String(item.caching ?? ""),
+        batch: String(item.batch ?? ""),
+        inferred: item.inferred,
+      }))
+    );
+
+    setShowEstimate(false);
+  }
   function addWorkload() {
     setWorkloads((previous) => [
       ...previous,
@@ -204,6 +229,8 @@ const [showEstimate, setShowEstimate] = useState(false);
         Add each AI task you currently run.
       </p>
 
+      <IntakeBox onExtract={applyExtracted} />
+
       {workloads.map((workload, index) => (
         <fieldset
           key={workload.id}
@@ -213,7 +240,13 @@ const [showEstimate, setShowEstimate] = useState(false);
             Workload {index + 1}
           </legend>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          {workload.inferred && workload.inferred.length > 0 && (
+            <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+              AI-inferred fields: {workload.inferred.join(", ")}.
+              Please verify these values.
+            </p>
+          )}
+<div className="grid gap-5 md:grid-cols-2">
 
             <label className="text-sm font-medium">
               AI Provider
@@ -224,6 +257,7 @@ const [showEstimate, setShowEstimate] = useState(false);
                   update(workload.id, "provider", e.target.value)
                 }
               >
+                <option value="">Select AI provider</option>
                 {providers.map((provider) => (
                   <option key={provider}>{provider}</option>
                 ))}
@@ -278,6 +312,7 @@ const [showEstimate, setShowEstimate] = useState(false);
                   update(workload.id, "task", e.target.value)
                 }
               >
+                <option value="">Select task</option>
                 {tasks.map((task) => (
                   <option key={task}>{task}</option>
                 ))}
@@ -293,6 +328,7 @@ const [showEstimate, setShowEstimate] = useState(false);
                   update(workload.id, "quality", e.target.value)
                 }
               >
+                <option value="">Select quality requirement</option>
                 {qualities.map((quality) => (
                   <option key={quality}>{quality}</option>
                 ))}
@@ -397,6 +433,7 @@ const [showEstimate, setShowEstimate] = useState(false);
 </section>
   );
 }
+
 
 
 

@@ -1,0 +1,145 @@
+﻿import { intakeRequestSchema, intakeResponseSchema } from "@/lib/intake";
+import { buildIntakePrompt, GEMINI_RESPONSE_SCHEMA } from "@/lib/intakePrompt";
+import { reserveIntakeBudget } from "@/lib/server/intakeGuard";
+
+
+
+function failure(message: string, status: number) {
+  return Response.json({ error: message }, { status });
+}
+
+export async function POST(request: Request) {
+  let body: unknown;
+
+  try {
+    const raw = await request.text();
+
+    if (Buffer.byteLength(raw, "utf8") > 20000) {
+      return failure("Description is too long.", 413);
+    }
+
+    body = JSON.parse(raw);
+  } catch {
+    return failure("Invalid request.", 400);
+  }
+
+  const input = intakeRequestSchema.safeParse(body);
+
+  if (!input.success) {
+    return failure(
+      "Enter a description between 10 and 4000 characters.",
+      400
+    );
+  }
+
+  const key = process.env.GEMINI_API_KEY;
+
+  if (!key) {
+    return failure(
+      "AI intake is unavailable. Please use the manual form.",
+      503
+    );
+  }
+
+  const payload = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: buildIntakePrompt() }],
+    },
+    contents: [{
+      role: "user",
+      parts: [{ text: input.data.description }],
+    }],
+    generationConfig: {
+      maxOutputTokens: 4096,
+      thinkingConfig: {
+        thinkingLevel: "minimal",
+      },
+      responseFormat: {
+        text: {
+          mimeType: "APPLICATION_JSON",
+          schema: GEMINI_RESPONSE_SCHEMA,
+        },
+      },
+    },
+  });
+
+  if (Buffer.byteLength(payload, "utf8") > 24000) {
+    return failure("AI input exceeds the allowed limit.", 413);
+  }
+
+  const decision = await reserveIntakeBudget(request);
+
+  if (decision !== "allowed") {
+    return failure(
+      decision === "unavailable"
+        ? "AI intake is unavailable. Use the manual form."
+        : "AI usage limit reached. Use the manual form or try later.",
+      decision === "unavailable" ? 503 : 429
+    );
+  }
+
+  try {
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key,
+        },
+        body: payload,
+        cache: "no-store",
+        signal: AbortSignal.timeout(20000),
+      }
+    );
+
+    if (!response.ok) {
+      console.warn("Gemini request failed:", response.status);
+
+      return failure(
+        "AI extraction failed. Please continue using manual input.",
+        502
+      );
+    }
+
+    const data: {
+      candidates?: {
+        finishReason?: string;
+        content?: {
+          parts?: { text?: string; thought?: boolean }[];
+        };
+      }[];
+    } = await response.json();
+
+    const candidate = data.candidates?.[0];
+
+    if (!candidate || candidate.finishReason !== "STOP") {
+      return failure("AI response was incomplete. Use manual input.", 502);
+    }
+
+    const text = candidate.content?.parts
+      ?.filter((part) => !part.thought)
+      .map((part) => part.text ?? "")
+      .join("") ?? "";
+
+    const result = intakeResponseSchema.safeParse(
+      JSON.parse(text)
+    );
+
+    if (!result.success) {
+      return failure(
+        "AI returned invalid workload data. Use manual input.",
+        422
+      );
+    }
+
+    return Response.json(result.data);
+
+  } catch {
+    return failure(
+      "AI extraction failed or timed out. Please use manual input.",
+      502
+    );
+  }
+}
+

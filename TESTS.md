@@ -3,43 +3,61 @@
 ## Run locally
 
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm test
 
-## Automated Tests
+## Cost Engine Tests
+
+File: tests/costEngine.test.ts
 
 | Test | Purpose | Result |
 |---|---|---|
-| Baseline cost | Verify token pricing formula | Pass |
-| Model selection | Find cheapest suitable model | Pass |
-| Batch discount | Verify batch calculation | Pass |
-| Prompt caching | Include cache write costs | Pass |
+| Baseline cost | Verify token pricing | Pass |
+| Model selection | Find cheapest eligible alternative | Pass |
+| Batch pricing | Verify batch calculation | Pass |
+| Prompt caching | Include cache write prices | Pass |
 | No double counting | Prevent overlapping discounts | Pass |
-| Unsupported batch | Prevent invented discounts | Pass |
+| Unsupported batch | Avoid invented discounts | Pass |
 | Quality filtering | Preserve frontier requirement | Pass |
-| Strategy optimization | Select lowest estimated cost | Pass |
-| Intelligent routing | Evaluate partial model switching | Pass |
+| Optimization strategy | Select lowest estimated cost | Pass |
+| Routing | Evaluate partial model switching | Pass |
 | Input validation | Reject percentages above 100 | Pass |
 
-## Test Run
+## LLM Intake Tests
+
+File: tests/intake.test.ts
+
+| Test | Purpose | Result |
+|---|---|---|
+| Valid response | Accept correctly structured workloads | Pass |
+| Invented model ID | Reject hallucinated model identifiers | Pass |
+| Provider mismatch | Enforce model-provider consistency | Pass |
+| Invalid percentages | Reject values outside 0-100 | Pass |
+| Invalid inference | Reject null values marked as inferred | Pass |
+| Oversized inputs | Enforce description length limit | Pass |
+
+## Latest Local Test Run
 
 Date: 2026-12-20
 
-- Total tests: 10
-- Passed: 10
+- Total tests: 16
+- Passed: 16
 - Failed: 0
-- Duration: approximately 558 ms
+- Duration: approximately 1.36 seconds
 
-## Manual Browser Test
+## Manual Browser Tests
 
 A GPT-6.2 Sol chat workload costing $520 per month
 was optimized to approximately $29.83 per month.
 
 Estimated annual savings: $5,882.09.
 
-The calculation was verified against the automated test.
+Gemini successfully extracted workload information
+from a plain-English description. The response
+identified the provider as inferred and returned
+null for unknown fields.
 
-## Remaining Coverage
+## Remaining Verification
 
-LLM intake validation and deployment checks will be
-added as their corresponding features are implemented.
+Production rate limiting, email delivery, report
+sharing and deployed application checks remain pending.
