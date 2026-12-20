@@ -1,4 +1,5 @@
-﻿import { z } from "zod";
+﻿import { checkRateLimit } from "@/lib/server/rateLimit";
+import { z } from "zod";
 import { workloadSchema } from "@/lib/workload";
 import { optimizeWorkload } from "@/lib/optimizer";
 import { PRICING_CHECKED } from "@/lib/models";
@@ -10,6 +11,22 @@ const reportSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const guard = await checkRateLimit(request, "reports");
+
+    if (guard === "rate_limit" || guard === "daily_limit") {
+      return Response.json(
+        { error: "Too many requests. Try again in a minute." },
+        { status: 429 }
+      );
+    }
+
+    if (guard === "unavailable") {
+      return Response.json(
+        { error: "Service temporarily unavailable." },
+        { status: 503 }
+      );
+    }
+
     const body = await request.text();
 
     if (body.length > 30000) {
@@ -101,3 +118,4 @@ export async function POST(request: Request) {
     );
   }
 }
+
