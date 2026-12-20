@@ -2,6 +2,7 @@
 "use client";
 
 import OptimizationResults from "@/components/OptimizationResults";
+import ShareReport from "@/components/ShareReport";
 import IntakeBox from "@/components/IntakeBox";
 import { INTAKE_FIELDS, type ExtractedWorkload } from "@/lib/intake";
 import { useEffect, useState } from "react";
@@ -430,9 +431,20 @@ const [showEstimate, setShowEstimate] = useState(false);
           })}
         />
       )}
+
+      {showEstimate && errors.length === 0 && (
+        <ShareReport
+          key={JSON.stringify(workloads)}
+          workloads={workloads.flatMap((workload) => {
+            const parsed = validateWorkload(workload);
+            return parsed.success ? [parsed.data] : [];
+          })}
+        />
+      )}
 </section>
   );
 }
+
 
 
 
