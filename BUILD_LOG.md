@@ -49,3 +49,15 @@ Resolved these issues through debugging and configuration changes.
 
 **Tomorrow:** Prepare production deployment, verify environment
 variables and test the deployed application.
+
+## Day 4 — 2026-12-21
+
+**Hours worked:** 3
+
+**Shipped today:** Deployed TokenTrim to production on Vercel and configured production environment variables. Verified public report access. Improved Gemini timeout handling, added a secondary model fallback, and implemented local extraction for common workload descriptions. Replaced the email form with a downloadable PDF dashboard containing cost comparisons, savings estimates and workload recommendations.
+
+**Learned:** A successful production build does not guarantee reliable external API behaviour. Vercel logs helped identify Gemini 503 responses, while Resend logs revealed testing-domain restrictions. I learned how to provide alternative functionality during service outages and generate PDF reports directly in the browser.
+
+**Stuck on:** Both Gemini models occasionally returned 503 errors. Resend restricted external email delivery because I did not have a verified sending domain. I disabled email delivery and introduced PDF downloads as an alternative. The required transactional email and lead capture features remain unresolved.
+
+**Tomorrow:** Verify production PDF downloads, conduct customer interviews, review remaining assignment requirements, audit deployment performance and complete engineering documentation.
