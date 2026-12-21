@@ -1,4 +1,4 @@
-﻿import { intakeRequestSchema, intakeResponseSchema } from "@/lib/intake";
+import { intakeRequestSchema, intakeResponseSchema } from "@/lib/intake";
 import { buildIntakePrompt, GEMINI_RESPONSE_SCHEMA } from "@/lib/intakePrompt";
 import { reserveIntakeBudget } from "@/lib/server/intakeGuard";
 
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
         },
         body: payload,
         cache: "no-store",
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(40000),
       }
     );
 

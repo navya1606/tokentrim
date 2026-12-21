@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import {
@@ -26,7 +26,7 @@ export default function IntakeBox({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ description }),
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(50000),
       });
 
       const data = await response.json();
@@ -45,7 +45,9 @@ export default function IntakeBox({
 
     } catch (error) {
       setError(
-        error instanceof Error
+        error instanceof Error && error.name === "TimeoutError"
+          ? "AI extraction is taking longer than expected. Please try again or use the manual form."
+          : error instanceof Error
           ? `${error.message} You can continue with manual input.`
           : "AI extraction failed. Continue with manual input."
       );
