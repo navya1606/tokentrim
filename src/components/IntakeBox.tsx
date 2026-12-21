@@ -48,7 +48,7 @@ export default function IntakeBox({
         error instanceof Error && error.name === "TimeoutError"
           ? "AI extraction is taking longer than expected. Please try again or use the manual form."
           : error instanceof Error
-          ? `${error.message} You can continue with manual input.`
+          ? error.message
           : "AI extraction failed. Continue with manual input."
       );
     } finally {

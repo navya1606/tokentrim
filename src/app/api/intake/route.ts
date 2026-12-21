@@ -79,7 +79,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(
+    const signal = AbortSignal.timeout(40000);
+    const sendRequest = () => fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent",
       {
         method: "POST",
@@ -89,9 +90,44 @@ export async function POST(request: Request) {
         },
         body: payload,
         cache: "no-store",
-        signal: AbortSignal.timeout(40000),
+        signal,
       }
     );
+
+    let response = await sendRequest();
+
+    if (response.status === 503) {
+      console.warn("Gemini unavailable. Checking retry eligibility.");
+
+      const delay = Math.max(
+        1000,
+        Number(response.headers.get("retry-after") ?? 0) * 1000
+      );
+
+      if (delay <= 3000 && !signal.aborted && !request.signal.aborted) {
+        await response.body?.cancel();
+        await new Promise((resolve) => setTimeout(resolve, delay));
+
+        if (!signal.aborted && !request.signal.aborted) {
+          const retryBudget = await reserveIntakeBudget(request);
+
+          if (
+            retryBudget === "allowed" &&
+            !signal.aborted &&
+            !request.signal.aborted
+          ) {
+            response = await sendRequest();
+          }
+        }
+      }
+    }
+
+    if (response.status === 503) {
+      return failure(
+        "AI extraction is temporarily unavailable. Please try again later or use the manual form.",
+        503
+      );
+    }
 
     if (!response.ok) {
       console.warn("Gemini request failed:", response.status);
