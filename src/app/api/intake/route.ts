@@ -80,8 +80,8 @@ export async function POST(request: Request) {
 
   try {
     const signal = AbortSignal.timeout(40000);
-    const sendRequest = () => fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent",
+    const sendRequest = (model: string) => fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
         headers: {
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
       }
     );
 
-    let response = await sendRequest();
+    let response = await sendRequest("gemini-helium");
 
     if (response.status === 503) {
       console.warn("Gemini unavailable. Checking retry eligibility.");
@@ -116,7 +116,9 @@ export async function POST(request: Request) {
             !signal.aborted &&
             !request.signal.aborted
           ) {
-            response = await sendRequest();
+            console.info("Trying Gemini Flash-Lite fallback.");
+            response = await sendRequest("gemini-3.1-flash-lite");
+            console.info("Fallback status:", response.status);
           }
         }
       }
