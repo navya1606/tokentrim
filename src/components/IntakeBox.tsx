@@ -16,6 +16,87 @@ export default function IntakeBox({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  function extractLocally() {
+    setError("");
+    setSuccess("");
+
+    const s = description.toLowerCase().replace(
+      /\b\d{1,3}(?:,\d{3})+\b/g,
+      x => x.replaceAll(",", "")
+    );
+
+    const read = (pattern: RegExp) => {
+      const matches = [...s.matchAll(pattern)];
+      if (matches.length !== 1) return null;
+
+      const n = Number(matches[0][1]) *
+        (matches[0][2] === "k" ? 1000 : 1);
+
+      return Number.isFinite(n) ? n : null;
+    };
+
+    const requests = read(
+      /(?<![\w.,+-])(\d+(?:\.\d+)?)(k)?\s+(?:requests|resumes|products|emails|invoices|chats|tickets|calls)\s+(?:per month|a month|each month|every month|monthly)\b/g
+    );
+
+    const inputTokens = read(
+      /(?<![\w.,+-])(\d+(?:\.\d+)?)(k)?\s+input tokens?\b/g
+    );
+
+    const outputTokens = read(
+      /(?<![\w.,+-])(\d+(?:\.\d+)?)(k)?\s+output tokens?\b/g
+    );
+
+    const caching = read(
+      /(?<![\w.,+-])(\d+(?:\.\d+)?)\s*%\s+(?:of (?:our |the )?)?(?:prompts?|instructions?|input tokens?)\s+(?:(?:is|are)\s+)?(?:repeated|identical|reused)\b/g
+    );
+
+    const batch = read(
+      /(?<![\w.,+-])(\d+(?:\.\d+)?)\s*%\s+(?:of (?:our |the )?\w+ )?(?:can be |are |is )?(?:processed |run )?(?:in batches|batched|overnight)\b/g
+    );
+
+    if (requests === null) {
+      setError(
+        "Please describe one workload with a monthly request count, or use the manual form."
+      );
+      return;
+    }
+
+    const result = intakeResponseSchema.safeParse({
+      workloads: [{
+        provider: null,
+        model: null,
+        requests,
+        inputTokens,
+        outputTokens,
+        caching,
+        batch,
+        task: null,
+        quality: null,
+        inferred: [],
+      }],
+    });
+
+    if (!result.success) {
+      setError(
+        "Some values are outside the supported range. Please check your description."
+      );
+      return;
+    }
+
+    if (!window.confirm(
+      "Replace the current workload entries with one locally extracted workload?"
+    )) {
+      return;
+    }
+
+    onExtract(result.data.workloads);
+
+    setSuccess(
+      "Basic values extracted locally without AI. Verify the numbers and complete the remaining fields manually."
+    );
+  }
+
   async function extract() {
     setLoading(true);
     setError("");
@@ -93,6 +174,21 @@ export default function IntakeBox({
         Successful extraction replaces the workload entries below.
         Review every field before calculating.
         Do not include API keys or confidential information.
+      </p>
+
+      <button
+        type="button"
+        onClick={extractLocally}
+        disabled={loading || description.trim().length < 10}
+        className="mt-3 rounded-xl border border-emerald-700 bg-white px-5 py-3 font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+      >
+        Extract basic values without AI
+      </button>
+
+      <p className="mt-2 text-xs text-slate-600">
+        Works without an AI connection for one workload.
+        Recognizes common request counts, token usage and percentages.
+        Review all values before calculating.
       </p>
 
       {error && (
