@@ -458,3 +458,28 @@ email delivery are currently disabled.
 Lead registration requires the leads table alongside the
 reports and rate_limits tables and the check_rate_limit
 database function.
+
+## Report Sharing Walkthrough
+
+TokenTrim allows users to create and share persistent savings
+reports without requiring an account.
+
+### Create a shareable report
+
+![Share report](docs/screenshots/share-report.png)
+
+### Generated report link
+
+Users can copy the generated link or open the saved report directly.
+
+![Generated report link](docs/screenshots/report-link.png)
+
+### Detailed workload recommendations
+
+Shared reports include workload usage, model recommendations,
+estimated monthly costs and potential savings.
+
+![Shared report details](docs/screenshots/shared-report-details.png)
+
+Public reports exclude contact information. Anyone with the
+report link can view the saved workload and savings estimates.
