@@ -1,4 +1,4 @@
-﻿# TokenTrim - Build Log
+# TokenTrim - Build Log
 
 ## Day 1 — 2026-12-18
 
@@ -61,3 +61,15 @@ variables and test the deployed application.
 **Stuck on:** Both Gemini models occasionally returned 503 errors. Resend restricted external email delivery because I did not have a verified sending domain. I disabled email delivery and introduced PDF downloads as an alternative. The required transactional email and lead capture features remain unresolved.
 
 **Tomorrow:** Verify production PDF downloads, conduct customer interviews, review remaining assignment requirements, audit deployment performance and complete engineering documentation.
+
+## Day 5 — 2026-12-22
+
+**Hours worked:** 7
+
+**Shipped today:** Restored Supabase lead capture, Meterline consultation requests and price-drop registrations. Verified all three submission types against stored database records. Updated the pricing registry after identifying an unavailable serverless model. Fixed a frontier quality validation issue and added two regression tests, bringing the automated suite to 18 passing tests. Improved AI extraction percentage handling, documented Gemini spending safeguards and verified PDF downloads, public report sharing and PageSpeed performance. Updated the README with 15 screenshots.
+
+**Learned:** The cheapest model at list price does not always produce the lowest optimized cost. Caching and batch discounts can change the recommendation. I also learned that checking alternative model eligibility alone was insufficient because the optimizer could still recommend retaining an incompatible current model. Customer feedback highlighted the importance of understanding costs at the individual workflow level.
+
+**Stuck on:** Updating the pricing registry caused an existing test to fail because it expected the previous model's cost. I recalculated the expected value independently before updating the assertion. Transactional email delivery remains restricted by sender-domain configuration. I restored lead storage independently and made the email limitation explicit in the interface.
+
+**Tomorrow:** Complete the remaining customer conversations, document research findings, record the demonstration video, review all engineering and business deliverables against the assignment requirements and prepare the final submission.
