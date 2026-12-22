@@ -1,4 +1,4 @@
-﻿# TokenTrim - Product Metrics
+# TokenTrim - Product Metrics
 
 ## 1. North Star Metric
 
@@ -19,9 +19,9 @@ changes or new applications enter production.
 A qualified consultation request represents both a demonstrated
 financial opportunity and explicit customer interest.
 
-This metric requires restoring consultation capture. Until then,
-high-savings report completions provide a provisional indicator
-of potential demand.
+Supabase stores consultation requests. I would count each company once
+per month after confirming its identity during follow-up. I would track
+requests with unknown company names separately until verified.
 
 ## 2. Three Supporting Input Metrics
 
@@ -29,7 +29,7 @@ of potential demand.
 
 Formula:
 
-Completed calculations / unique visitors x 100
+Unique visitors completing a calculation / unique visitors x 100
 
 Initial target: 30%.
 
@@ -42,7 +42,7 @@ Formula:
 
 Reports exceeding $1,000 monthly savings / completed reports x 100
 
-Initial target: 20%.
+Initial target: 25%.
 
 This indicates whether distribution channels attract companies
 with commercially meaningful optimization opportunities.
@@ -51,16 +51,17 @@ with commercially meaningful optimization opportunities.
 
 Formula:
 
-Qualified consultation requests / high-savings reports x 100
+High-savings reports with a consultation request / high-savings reports x 100
 
 Initial target: 25%.
 
 This measures whether users trust the recommendations enough
 to discuss implementation with Meterline.
 
-Together, these assumptions imply approximately five qualified
-consultation requests per 100 completed reports, assuming one
-report per company.
+Assuming one report per company, 100 completed reports yield
+25 eligible reports and 6.25 expected requests. If 80% become
+confirmed bookings, that gives five calls. At a 20% close rate,
+that translates to one paying customer per 100 reports.
 
 ## 3. What I Would Instrument First
 
@@ -75,6 +76,8 @@ I would initially track the following events:
 | report_downloaded | Measure report usefulness |
 | report_shared | Measure organic distribution |
 | consultation_requested | Measure qualified interest |
+| consultation_booked | Track confirmed appointments |
+| contract_signed | Measure paid conversion |
 
 I would associate events with anonymous session identifiers,
 acquisition channels and savings bands.

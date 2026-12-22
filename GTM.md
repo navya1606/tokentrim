@@ -1,4 +1,4 @@
-﻿# TokenTrim - Go-to-Market Strategy
+# TokenTrim - Go-to-Market Strategy
 
 ## 1. Target Customer
 
@@ -15,11 +15,9 @@ optimization specialist is unlikely to exist. The person responsible
 for building the feature is often also responsible for explaining
 the infrastructure bill.
 
-A free calculator addresses this need.
-
 ## 2. The Moment They Need TokenTrim
 
-A startup launches an AI-powered customer support feature. Usage
+In this example, a startup launches an AI-powered customer support feature. Usage
 grows faster than expected, and the monthly API bill increases
 from $800 to $2,400.
 
@@ -37,15 +35,7 @@ The engineer starts searching for:
 TokenTrim should help this engineer estimate the financial impact
 of potential changes before committing engineering resources.
 
-My positioning would be:
-
-"Find out where your AI budget goes and which changes could save
-you the most."
-
 ## 3. Where Customers Spend Time
-
-I would focus on communities where developers discuss production
-AI applications and infrastructure decisions.
 
 | Channel | Approach |
 |---|---|
@@ -98,8 +88,7 @@ Target: 35 additional activated users.
 ### Week 4 - Referrals and iteration
 
 Improve the product based on feedback, publish a comparison of
-optimization strategies and encourage users to share anonymized
-reports with teammates.
+optimization strategies and encourage users to share reports with teammates after removing sensitive workload details.
 
 Target: 25 additional activated users.
 
@@ -131,8 +120,9 @@ not automatically have access to those customer relationships.
 | Customer conversations | 3 |
 | Qualified consultation requests | 1 |
 
-The consultation target depends on restoring a working contact
-capture mechanism.
+TokenTrim stores consultation requests in Supabase. I would follow up
+manually and count a call as booked only after agreeing on a time.
+At the proposed funnel rates, 15 reports generate about one request.
 
 If fewer than 15% of visitors complete a calculation, I would
 investigate form complexity, unfamiliar token terminology and
@@ -140,4 +130,3 @@ missing usage information before increasing distribution.
 
 If users complete calculations but distrust recommendations,
 I would prioritize pricing transparency and model quality evidence.
-

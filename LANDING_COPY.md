@@ -1,4 +1,4 @@
-﻿# TokenTrim - Landing Page Copy
+# TokenTrim - Landing Page Copy
 
 ## 1. Hero Section
 
@@ -110,6 +110,11 @@ and calculation snapshot are stored in our database.
 Anyone with the report link can access its usage and savings
 information. PDF reports are generated on your device.
 
+If you register a report, request a call or sign up for price
+alerts, we store your report and contact details for follow-up.
+Your contact details stay private. Automated emails are currently
+disabled.
+
 If you use AI-assisted extraction, your description is sent
 to Google Gemini for processing. Avoid entering confidential
 information, API keys or sensitive customer data.
@@ -156,10 +161,8 @@ before making a production decision.
 
 ### High savings opportunity
 
-Your AI workload has significant savings potential.
-
-Explore how model selection, routing and committed capacity
-could reduce your monthly expenses.
+Your estimated savings exceed $1,000 per month. Request a call
+with Meterline to discuss committed capacity and volume discounts.
 
 ### Moderate savings opportunity
 
@@ -170,10 +173,8 @@ optimization that best fits your application.
 
 ### Low savings opportunity
 
-Your current setup is already cost-efficient.
-
-The estimated savings are below $50 per month.
-Review your usage periodically as model prices change.
+Your estimated savings are below $50 per month. Register your
+interest in future price-drop alerts for the models you use.
 
 ## 8. Report Actions
 

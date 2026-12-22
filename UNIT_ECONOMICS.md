@@ -1,14 +1,8 @@
-﻿# TokenTrim - Unit Economics
+# TokenTrim - Unit Economics
 
 ## 1. Business Model
 
-TokenTrim is a free customer acquisition tool for Meterline,
-a fictional company selling discounted committed-use LLM capacity
-and intelligent request routing.
-
-The calculator creates value by identifying inefficient AI spending.
-Meterline generates revenue when qualified users purchase capacity
-through its platform.
+Meterline sells discounted LLM capacity. TokenTrim attracts potential buyers.
 
 All figures below are planning assumptions in USD. They have not
 been validated through actual customer contracts.
@@ -18,8 +12,7 @@ been validated through actual customer contracts.
 Assume a customer currently spends $2,500 per month on eligible
 LLM API usage.
 
-Meterline offers a 20% discount and purchases equivalent capacity
-at a negotiated wholesale price.
+Meterline offers a 20% discount.
 
 | Metric | Monthly | Annual |
 |---|---:|---:|
@@ -42,7 +35,8 @@ This assumes stable usage and excludes fixed operating expenses.
 
 ## 3. Customer Acquisition Cost
 
-The first 100 activated users are acquired organically.
+I assume one completed report per newly activated user, attributed
+to the first channel that brought them to TokenTrim.
 Founder time is valued at $25/hour.
 
 | Channel | Cost | Reports | Estimated CAC |
@@ -55,21 +49,29 @@ Founder time is valued at $25/hour.
 | Referrals and content | $250 | 25 | $1,250 |
 | Total | $1,000 | 100 | |
 
-Channel CAC assumes 1% conversion plus five consultations
-costing $50 each per acquired customer.
+Channel CAC = channel cost / (reports x 1%) + 5 x $50 per call.
+For Hacker News, $150 / (25 x 0.01) + $250 = $850.
+
+For a separate Meterline account-manager pilot, assume four hours
+at $25 per hour for 10 prospect reports. At the same conversion
+rate, CAC = $100 / 0.1 + $250 = $1,250. This pilot is outside
+the first 100 organic reports.
 
 Latent Space research is included in content costs.
 Shared infrastructure expenses are added separately.
 
 ## 4. Conversion Funnel and Profitability
 
-The proposed funnel assumes a working consultation booking mechanism.
+Supabase records requests. I would confirm bookings manually.
+I assume 25% of reports exceed $1,000 in monthly savings,
+25% of those lead to requests and 80% of requests become bookings.
+Fractional counts represent averages across cohorts.
 
-| Funnel stage | Volume | Conversion |
-|---|---:|---:|
-| Completed reports | 100 | 100% |
-| Booked consultations | 5 | 5% |
-| Paying customers | 1 | 20% of calls |
+- 100 completed reports
+- 25 high-savings reports
+- 6.25 expected consultation requests
+- 5 confirmed bookings
+- 1 paying customer at a 20% close rate
 
 Overall conversion = 5% x 20% = 1%.
 
@@ -92,7 +94,9 @@ At five booked calls, the first-year break-even closing rate is:
 
 $1,300 / (5 x $3,600) = 7.22%.
 
-The assumed 20% closing rate exceeds this threshold.
+At a 20% close rate, each booking contributes $720 in expected
+first-year gross profit before its $50 call cost. Covering $1,050
+requires $1,050 / $670 = 1.57 bookings per 100 reports, or about 1.57%.
 
 ## 5. Reaching $1 Million ARR in 18 Months
 
@@ -106,15 +110,14 @@ Meterline needs at least 42 active customers.
 42 x $24,000 = $1,008,000 ARR.
 
 At a 1% overall conversion rate, acquiring 42 customers requires
-4,200 completed reports, assuming zero churn.
+4,200 completed reports, assuming zero churn and conversion by month 18.
 
-| Period | Monthly reports | Total reports |
-|---|---:|---:|
-| Months 1-3 | 100 | 300 |
-| Months 4-6 | 200 | 600 |
-| Months 7-12 | 250 | 1,500 |
-| Months 13-18 | 300 | 1,800 |
-| Total | | 4,200 |
+Monthly report targets:
+
+- Months 1-3: 100/month, 300 total
+- Months 4-6: 200/month, 600 total
+- Months 7-12: 250/month, 1,500 total
+- Months 13-18: 300/month, 1,800 total
 
 Allowing for six customer losses during this period increases
 the acquisition target to 48 customers and 4,800 reports.
@@ -124,14 +127,8 @@ $62,400 in acquisition resources.
 
 ## 6. Risks and Validation
 
-The largest uncertainties are wholesale pricing, customer retention,
-contract size and consultation conversion.
-
 If Meterline recognizes only its commission as revenue, the ARR
 target requires substantially more customers.
 
 I would validate the model using actual consultation outcomes,
-customer interviews and signed contracts. The current application
-requires a restored lead capture mechanism before this funnel
-can be tested end to end.
-
+customer interviews and signed contracts. I would track bookings and sales separately from saved requests.
