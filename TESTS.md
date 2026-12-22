@@ -1,4 +1,4 @@
-﻿# Testing Strategy
+# Testing Strategy
 
 ## Run locally
 
@@ -73,7 +73,7 @@ The latest verified workflow passed on commit 81631be.
 | Report storage | Verify saved report in Supabase | Pass |
 | Report sharing | Generate and open unique report URL locally | Pass |
 | Lead capture | Verify contact record in Supabase | Pass |
-| Email delivery | Receive report at registered test address | Pass |
+| Email delivery | Previously tested with an authorized Resend address | Currently disabled |
 | Rate limiting | Fourth lead request returns HTTP 429 | Pass |
 | High savings CTA | Display Meterline consultation option | Pass |
 | Low savings CTA | Display price-drop registration option | Pass |
@@ -149,9 +149,56 @@ and model alternatives table were visually inspected.
 ## Remaining Verification
 
 - Production deployment and live API testing
-- Email delivery to external recipients
+- External transactional email delivery (currently disabled)
 - Production IP-based rate limiting
 - AI extraction daily budget enforcement
 - Lighthouse performance and accessibility scores
 - Social previews on deployed report URLs
 - Additional device and browser compatibility checks
+
+
+## Lead Capture Regression Testing
+
+**Date:** 2026-12-22
+
+**Environment:** Local Next.js application with Supabase backend.
+
+Manual integration testing was performed after restoring
+lead registration independently of email delivery.
+
+| Test case | Expected behaviour | Result |
+|---|---|---|
+| Standard registration | Store report intent | Pass |
+| Low monthly savings | Display price-drop registration | Pass |
+| Price-drop signup | Store price_alert intent | Pass |
+| High monthly savings | Display Meterline consultation | Pass |
+| Consultation request | Store call intent | Pass |
+| Duplicate submission | Retain one matching record | Pass |
+| Email status | Store not_requested | Pass |
+| PDF download option | Remain visible after registration | Pass |
+
+### Database verification
+
+Registration records were inspected directly in Supabase
+using read-only SQL queries.
+
+The duplicate registration test confirmed that submitting
+the same consultation request again for the same report
+and email retained a single matching record.
+
+### Automated verification
+
+- ESLint passed.
+- TypeScript validation passed.
+- All 16 existing automated tests passed.
+- The production build completed successfully.
+
+Lead registration was verified through manual integration
+testing. The existing automated suite covers the cost engine
+and AI intake validation.
+
+### Known limitation
+
+Transactional email delivery remains disabled. The application
+acknowledges stored requests without claiming that an email
+was delivered or a consultation was scheduled.

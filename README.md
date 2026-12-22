@@ -304,10 +304,8 @@ instructions.
 - Quality recommendations use documented heuristics.
 - AI extraction depends on external provider availability.
 - Local extraction supports a limited set of workload descriptions.
-- External transactional email delivery and lead capture are
-  currently disabled due to sender-domain restrictions.
-- The monetary ceiling of the LLM request budget requires further
-  verification against maximum billable usage.
+- Automatic transactional email delivery remains disabled due to sender-domain restrictions. Lead registration is operational.
+- AI extraction uses an unbilled Gemini project with application-level usage limits. Enabling paid billing would require an additional monetary budget guard.
 
 ## Project Documentation
 
@@ -389,6 +387,29 @@ cost comparisons and recommended optimization strategies.
 
 ![PDF dashboard](docs/screenshots/pdf-dashboard.png)
 
+### 9. Lead Registration
+
+Users can optionally register their report details after
+reviewing their estimated savings. Contact information
+is stored separately from publicly accessible reports.
+
+![Lead registration](docs/screenshots/lead-registration.png)
+
+### 10. Price-Drop Registration
+
+Users with estimated savings below $50 per month can
+register their interest in future price reductions.
+
+![Price-drop registration](docs/screenshots/price-drop-registration.png)
+
+### 11. Meterline Consultation
+
+Users with estimated savings exceeding $1,000 per month
+can request a consultation with Meterline to explore
+committed API capacity and potential volume discounts.
+
+![Meterline consultation](docs/screenshots/meterline-consultation.png)
+
 ## Lighthouse Performance Audit
 
 TokenTrim was tested on the production deployment using
@@ -405,3 +426,35 @@ Google PageSpeed Insights in mobile mode on December 22, 2026.
 
 [View the original PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-tokentrim-red-vercel-app/6nhykmti2bq0lsu551tyvj?form_factor=mobile)
 
+
+
+## Lead Capture and Follow-up
+
+TokenTrim provides optional lead registration after users
+have reviewed their optimization results.
+
+| Estimated monthly savings | Available action |
+|---|---|
+| Below $50 | Register interest in price-drop alerts |
+| $50 to $1,000 | Register report details |
+| Above $1,000 | Request a consultation with Meterline |
+
+### Implementation
+
+- Persistent lead storage using Supabase PostgreSQL.
+- Required email address with server-side validation.
+- Optional company, role and monthly spending information.
+- Duplicate prevention using a database uniqueness constraint.
+- Per-IP request rate limiting.
+- Contact information excluded from public reports.
+- Independent PDF downloads and report sharing.
+
+Consultation requests and price-drop registrations are
+stored for follow-up. Automated notifications and transactional
+email delivery are currently disabled.
+
+### Database requirements
+
+Lead registration requires the leads table alongside the
+reports and rate_limits tables and the check_rate_limit
+database function.

@@ -1,4 +1,4 @@
-﻿# TokenTrim Architecture
+# TokenTrim Architecture
 
 ## 1. Overview
 
@@ -164,7 +164,7 @@ pricing assumptions used at the time of creation.
 |---|---|---|
 | /api/intake | POST | Validate and extract workload information |
 | /api/reports | POST | Create a persistent savings report |
-| /api/leads | POST | Disabled email endpoint returning HTTP 410 |
+| /api/leads | POST | Validate and store report registrations, consultation requests and price-drop interest |
 | /report/[id] | GET | Display a saved report |
 | /report/[id]/opengraph-image | GET | Generate a social preview |
 | /report/[id]/twitter-image | GET | Generate a Twitter preview |
@@ -180,9 +180,40 @@ annual savings and the pricing verification date.
 
 ### leads
 
-Originally implemented for contact capture and report delivery.
-The current application disables new lead submissions.
-Existing database records have been preserved.
+Stores optional contact registrations associated with saved reports.
+
+Each record contains:
+
+- Unique lead identifier
+- Associated report identifier
+- Email address
+- Optional company and role
+- Optional monthly spending band
+- Registration intent
+- Email delivery status
+- Creation timestamp
+
+Supported registration intents:
+
+| Intent | Purpose |
+|---|---|
+| report | General report registration |
+| call | Meterline consultation request |
+| price_alert | Interest in future pricing changes |
+
+The database enforces uniqueness across report ID, email
+and intent. Repeated submissions for the same combination
+return a successful acknowledgement without creating
+another record.
+
+The API validates input using Zod, checks the associated
+report, applies rate limiting and persists the registration
+through a server-side Supabase client.
+
+New registrations explicitly use the email status
+not_requested because automatic delivery is disabled.
+
+Contact information is excluded from public report views.
 
 ### rate_limits
 
@@ -306,7 +337,7 @@ responsive layouts, report sharing and extraction fallback handling.
 
 - External transactional email delivery is currently disabled because
   the configured Resend testing domain restricts recipients.
-- Lead capture is disabled alongside email delivery.
+- Lead capture remains operational independently of email delivery. Consultation and alert requests require follow-up.
 - PDF downloads provide an additional way to retain reports but do
   not satisfy the transactional email requirement.
 - Gemini availability can affect automated extraction.
