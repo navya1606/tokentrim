@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -55,7 +55,7 @@ export default function LeadForm({
 
       if (!response.ok) {
         throw new Error(
-          data.error || "Unable to send report."
+          data.error || "Unable to save your request."
         );
       }
 
@@ -77,16 +77,16 @@ export default function LeadForm({
         {highSavings
           ? "Explore your savings with Meterline"
           : lowSavings
-            ? "Your current setup is already cost-efficient"
-            : "Get your savings report by email"}
+            ? "Your estimated savings are below $50 per month"
+            : "Save your savings report"}
       </h3>
 
       <p className="mt-3 text-slate-600">
         {highSavings
-          ? "Your estimated savings exceed $1,000 per month. Request a consultation to explore your options."
+          ? "Your estimated savings exceed $1,000 per month. Request a call with Meterline to explore committed API capacity and potential volume discounts."
           : lowSavings
-            ? "Estimated savings are below $50 per month. You can register interest in future price drops."
-            : "Keep a copy of your personalized AI cost optimization report."}
+            ? "Your potential savings are limited at current prices. Register your interest to receive future price-drop alerts for your stack."
+            : "Register your report details. You can also download your PDF or create a shareable link without registering."}
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -158,14 +158,14 @@ export default function LeadForm({
               value="price_alert"
               className="h-5 w-5 accent-emerald-700"
             />
-            Register for future price-drop alerts
+            Tell me when prices drop for my stack
           </label>
         )}
 
         <p className="text-sm text-slate-500">
           We store your contact details and report to process
           your request. Anyone with the report link can view
-          your usage and savings. Contact details stay private.
+          your usage and savings. Contact details stay private. Automatic emails are currently disabled. Consultation and alert requests are recorded for follow-up.
         </p>
 
         <button
@@ -173,7 +173,7 @@ export default function LeadForm({
           disabled={loading}
           className="rounded-xl bg-emerald-700 px-8 py-4 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
         >
-          {loading ? "Sending..." : "Email my report"}
+          {loading ? "Saving..." : "Save my request"}
         </button>
 
         {message && (

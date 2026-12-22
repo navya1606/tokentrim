@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
+import LeadForm from "@/components/LeadForm";
+import { optimizeWorkload } from "@/lib/optimizer";
 import DownloadPdf from "@/components/DownloadPdf";
 
 import type { ValidWorkload } from "@/lib/workload";
@@ -18,6 +20,12 @@ export default function ShareReport({ workloads }: Props) {
   const reportPromise = useRef<Promise<string> | null>(null);
 
 
+
+  const monthlySavings = workloads.reduce(
+    (sum, workload) =>
+      sum + optimizeWorkload(workload).recommendedPlan.monthlySavings,
+    0
+  );
 
   async function createReport(): Promise<string> {
     const response = await fetch("/api/reports", {
@@ -79,6 +87,11 @@ export default function ShareReport({ workloads }: Props) {
 
   return (
     <>
+      <LeadForm
+        getReportId={getReportId}
+        monthlySavings={monthlySavings}
+      />
+
       <DownloadPdf workloads={workloads} />
 
       <section className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
