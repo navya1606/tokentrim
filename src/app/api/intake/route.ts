@@ -173,7 +173,12 @@ export async function POST(request: Request) {
 
     return Response.json(result.data);
 
-  } catch {
+  } catch (error) {
+    console.error(
+      "Gemini extraction error:",
+      error instanceof Error ? error.name : "UnknownError"
+    );
+
     return failure(
       "AI extraction failed or timed out. Please use manual input.",
       502

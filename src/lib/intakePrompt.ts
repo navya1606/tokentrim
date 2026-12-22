@@ -1,4 +1,4 @@
-﻿import { MODELS } from "./models";
+import { MODELS } from "./models";
 import { INTAKE_FIELDS } from "./intake";
 
 export const INTAKE_SYSTEM_PROMPT = `
@@ -16,6 +16,56 @@ using a 30-day month and mark those values as inferred.
 Use only supported providers and model IDs from the supplied registry.
 If the model or provider is unknown, return null.
 Never invent model IDs, prices, or usage numbers.
+
+Percentage conversion rules:
+
+The caching and batch fields represent percentages
+on a scale from 0 to 100.
+
+Convert natural-language fractions into percentages.
+
+Examples:
+- Half of the prompt is repeated = caching 50
+- One quarter is repeated = caching 25
+- Three quarters are repeated = caching 75
+- Four out of five requests can wait = batch 80
+- One in ten requests can wait = batch 10
+- All requests can wait overnight = batch 100
+- All responses must be immediate = batch 0
+- No repeated content = caching 0
+
+Do not return decimal ratios such as 0.5 for half
+or 0.8 for four out of five.
+
+Preserve explicitly stated fractional percentages.
+For example, 0.5% must remain 0.5 and 1% must remain 1.
+
+If a percentage is unknown or ambiguous, return null.
+Mark values derived from natural-language fractions as inferred.
+
+Quality requirement rules:
+
+Do not assume that an expensive model requires frontier quality.
+Do not assume that accuracy requirements automatically mean
+frontier quality.
+
+Use "Must stay frontier" only when the user explicitly
+requires frontier-level capability.
+
+Use "Good enough is fine" when the user accepts balanced
+or moderate quality.
+
+Use "Cheapest that works" when the user explicitly prioritizes
+the lowest acceptable cost.
+
+If the quality requirement is unclear, return null.
+
+Multiple workload rules:
+
+Keep each workload independent.
+Never transfer token counts or percentages between workloads.
+Prefer current usage over historical or future projections.
+Do not use planned growth as current monthly request volume.
 
 Classify tasks using the supported task categories.
 Mark any inferred field in the inferred array.
