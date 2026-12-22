@@ -1,6 +1,6 @@
-﻿# Model Quality Tiers
+# Model Quality Tiers
 
-Last reviewed: 2026-12-20
+Last reviewed: 2026-12-22
 
 ## Classification Method
 
@@ -36,7 +36,7 @@ These are recommendation heuristics, not measured benchmark scores.
 | DeepSeek V4 Pro | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and coding |
 | DeepSeek V4.1 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Efficient reasoning and agent tasks |
 | Kimi K3.1 Pro | 2 | 2 | 2 | 2 | 2 | 2 | Long-horizon coding and research |
-| Qwen3.8 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and agentic coding |
+| GLM-5.3 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and agentic coding |
 | Qwen3.5 9B | 1 | 1 | 1 | 0 | 1 | 0 | Compact general-purpose model |
 
 ## Official Evidence Sources
@@ -63,7 +63,7 @@ https://api-docs.deepseek.com/news/news261214/
 ### Together AI
 https://www.together.ai/blog/kimi-k3-1-pro-api
 
-https://www.together.ai/models/qwen3-8-flash
+https://www.together.ai/models/glm-5-3-flash
 
 https://www.together.ai/models/qwen3-5-9b
 
@@ -84,3 +84,19 @@ https://www.together.ai/models/qwen3-5-9b
 - Model quality and pricing are maintained separately.
 - No independent model benchmark testing was performed.
 
+
+## Model Availability Review — 2026-12-22
+
+GLM-5.3 Flash was included after checking Together AI's
+serverless model catalogue.
+
+Its published coding and agentic capabilities informed its
+placement in the balanced tier. Tier assignments for other
+workloads remain conservative engineering judgments and
+require workload-specific evaluation.
+
+Model availability is checked separately from pricing and
+quality because a previously supported model may become
+unavailable through a particular hosting provider.
+
+Source: https://www.together.ai/models/glm-5-3-flash

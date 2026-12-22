@@ -1,4 +1,4 @@
-﻿export type Provider =
+export type Provider =
   | "OpenAI"
   | "Anthropic"
   | "Google Gemini"
@@ -19,7 +19,7 @@ export type ModelPrice = {
   pricedInputLimit?: number;
 };
 
-export const PRICING_CHECKED = "2026-12-18";
+export const PRICING_CHECKED = "2026-12-22";
 
 export const PRICING_SOURCES = {
   OpenAI: "https://developers.openai.com/api/docs/pricing",
@@ -89,7 +89,7 @@ export const MODELS: ModelPrice[] = [
 
   // Together AI: serverless hosted models
   model("Together AI", "kimi-k3.1-pro", "Kimi K3.1 Pro", 2, 10, 0.20, null, null),
-  model("Together AI", "qwen3.8-flash", "Qwen3.8 Flash", 0.15, 0.47, null, null, null),
+  model("Together AI", "glm-5.3-flash", "GLM-5.3 Flash", 0.15, 0.50, 0.03, null, null),
   model("Together AI", "qwen3.5-9b", "Qwen3.5 9B", 0.17, 0.25, null, null, null),
 ];
 

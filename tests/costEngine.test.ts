@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
@@ -40,8 +40,8 @@ test("Calculates the correct baseline cost", () => {
 test("Finds the cheapest eligible alternative", () => {
   const alternatives = getModelAlternatives(sample);
 
-  assert.equal(alternatives[0].model.id, "qwen3.8-flash");
-  close(alternatives[0].monthlyCost, 33.4);
+  assert.equal(alternatives[0].model.id, "glm-5.3-flash");
+  close(alternatives[0].monthlyCost, 34.00);
 });
 
 test("Calculates batch discounts correctly", () => {

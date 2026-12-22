@@ -1,6 +1,6 @@
-﻿# Pricing Sources
+# Pricing Sources
 
-Verified: 2026-12-18
+Verified: 2026-12-22
 
 All rates are in USD per one million tokens.
 
@@ -83,17 +83,19 @@ documents this provider-specific exception.
 
 Source: https://www.together.ai/pricing
 
+Serverless model catalogue: https://docs.together.ai/docs/serverless/models
+
 | Model | Input | Output | Cache read |
 |---|---:|---:|---:|
 | Kimi K3.1 Pro | $2 | $10 | $0.20 |
-| Qwen3.8 Flash | $0.15 | $0.47 | Not modelled |
+| GLM-5.3 Flash | $0.15 | $0.50 | $0.03 |
 | Qwen3.5 9B | $0.17 | $0.25 | Not modelled |
 
 Unverified model-specific batch discounts are excluded.
 
 ## Assumptions and Limitations
 
-- All sources above were checked on 2026-12-18.
+- All sources above were checked on 2026-12-22.
 - Prices are estimates based on published API rates.
 - Actual token usage varies across models.
 - Cache savings depend on eligible prefixes and actual cache hits.
@@ -102,4 +104,4 @@ Unverified model-specific batch discounts are excluded.
   separate consideration.
 - Meterline's hypothetical 20% committed-capacity discount
   is an assignment assumption, not a provider-published offer.
-- Prices should be reviewed again before final submission.
+- Provider pricing and serverless model availability should be reviewed regularly.

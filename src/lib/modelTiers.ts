@@ -1,4 +1,4 @@
-﻿import type { ValidWorkload } from "./workload";
+import type { ValidWorkload } from "./workload";
 
 export type Tier = 0 | 1 | 2 | 3;
 
@@ -49,7 +49,7 @@ export const MODEL_TIERS: Record<string, TaskRatings> = {
 
   // Together AI
   "kimi-k3.1-pro": [2, 2, 2, 2, 2, 2],
-  "qwen3.8-flash": [2, 2, 2, 2, 2, 2],
+  "glm-5.3-flash": [2, 2, 2, 2, 2, 2],
   "qwen3.5-9b": [1, 1, 1, 0, 1, 0],
 };
 

@@ -119,7 +119,7 @@ pricing registry and optimization assumptions.
 Changing repeated prompt usage from 60% to 40%
 produced a different recommendation.
 
-The optimizer selected Qwen3.8 Flash at $33.40
+In the earlier pricing snapshot, the optimizer selected Qwen3.8 Flash at $33.40
 per month, demonstrating that recommendations depend
 on workload characteristics.
 
@@ -202,3 +202,26 @@ and AI intake validation.
 Transactional email delivery remains disabled. The application
 acknowledges stored requests without claiming that an email
 was delivered or a consultation was scheduled.
+
+## Pricing Registry Update — 2026-12-22
+
+The Together AI registry was updated to replace an unavailable
+serverless model with GLM-5.3 Flash.
+
+Updated pricing per million tokens:
+
+- Input: $0.15
+- Output: $0.50
+- Cached input: $0.03
+
+Historical calculations remain associated with their original
+pricing snapshots. New calculations use the updated registry.
+
+The automated test suite passed all 16 tests after the pricing
+update. GLM-5.3 Flash was verified as the cheapest eligible
+list-price alternative at $34.00 per month for the sample workload.
+
+Mistral 5 Flash remained the best optimized strategy at
+approximately $29.83 per month after eligible optimizations.
+
+ESLint, TypeScript validation and the production build also passed.
