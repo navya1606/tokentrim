@@ -1,5 +1,37 @@
-﻿import type { ValidWorkload } from "@/lib/workload";
+import type { ValidWorkload } from "@/lib/workload";
 import { optimizeWorkload } from "@/lib/optimizer";
+
+import { calculateDeliveryCosts } from "@/lib/costEngine";
+import type { ModelPrice } from "@/lib/models";
+
+function describeTradeOff(
+  workload: ValidWorkload,
+  model: ModelPrice
+): string {
+  const costs = calculateDeliveryCosts(workload, model);
+
+  const migration =
+    workload.provider === model.provider
+      ? "Same provider. Validate model compatibility."
+      : "Requires provider migration and integration testing.";
+
+  const benefits: string[] = [];
+
+  if (costs.cachingSavings > 0) {
+    benefits.push("prompt caching");
+  }
+
+  if (costs.batchSavings > 0) {
+    benefits.push("batch processing");
+  }
+
+  const delivery =
+    benefits.length > 0
+      ? `Estimated savings from ${benefits.join(" and ")}.`
+      : "No estimated caching or batch savings for this workload.";
+
+  return `${migration} ${delivery}`;
+}
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -172,12 +204,14 @@ export default function OptimizationResults({
             </h4>
 
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full min-w-[780px] text-left text-sm">
                 <thead className="bg-slate-50">
                   <tr>
                     <th className="p-3">Model</th>
                     <th className="p-3">Quality tier</th>
                     <th className="p-3">List cost/mo</th>
+                    <th className="p-3">Estimated cost/mo</th>
+                    <th className="p-3">Trade-off</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -189,6 +223,20 @@ export default function OptimizationResults({
                       <td className="p-3">{option.tier}</td>
                       <td className="p-3">
                         {money(option.monthlyCost)}
+                      </td>
+                      <td className="p-3 font-semibold text-emerald-700">
+                        {money(
+                          calculateDeliveryCosts(
+                            workloads[index],
+                            option.model
+                          ).optimizedCost
+                        )}
+                      </td>
+                      <td className="min-w-56 max-w-sm p-3 text-slate-600">
+                        {describeTradeOff(
+                          workloads[index],
+                          option.model
+                        )}
                       </td>
                     </tr>
                   ))}
