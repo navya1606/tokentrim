@@ -323,3 +323,37 @@ responsive layouts, report sharing and extraction fallback handling.
 - [Extraction prompts](PROMPTS.md)
 - [Testing documentation](TESTS.md)
 - [Development log](BUILD_LOG.md)
+
+## AI Spending Protection
+
+TokenTrim uses a Gemini API project operating on the free tier,
+with paid billing disabled as verified on December 22, 2026.
+
+### Application-level safeguards
+
+- Maximum 5 intake attempts per IP identity per minute.
+- Maximum 50 globally reserved AI attempts per UTC day.
+- Maximum 4,000 characters per workload description.
+- Maximum 24,000 bytes per serialized AI request.
+- Maximum 4,096 output tokens per generation.
+- Fallback model attempts require a separate budget reservation.
+- AI requests are blocked when the rate-limit service is unavailable.
+
+### Daily spending ceiling
+
+The current unbilled Gemini project prevents paid API expenditure,
+keeping daily paid spending at $0, below the assignment's $5 limit.
+
+The application additionally restricts usage through atomic
+Supabase counters shared across serverless instances.
+
+If the daily limit is exhausted, further AI extraction requests
+are rejected. Users can continue through local extraction or
+manual workload entry.
+
+The request-count limit alone does not guarantee a dollar ceiling
+on a paid project. Before enabling paid billing, a monetary budget
+reservation mechanism would be required.
+
+Reference: https://ai.google.dev/gemini-api/docs/billing
+
