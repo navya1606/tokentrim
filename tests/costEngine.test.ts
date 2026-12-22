@@ -146,3 +146,53 @@ test("Rejects percentages above 100", () => {
     false
   );
 });
+
+test("Rejects a non-frontier current model when frontier quality is required", () => {
+  const workload: ValidWorkload = {
+    ...sample,
+    model: "gpt-6.2-sol",
+    quality: "Must stay frontier",
+  };
+
+  const result = workloadSchema.safeParse(workload);
+
+  assert.equal(result.success, false);
+
+  if (!result.success) {
+    assert.ok(
+      result.error.issues.some(
+        (issue) => issue.path[0] === "quality"
+      )
+    );
+  }
+
+  assert.throws(() => optimizeWorkload(workload));
+});
+
+test("Allows frontier models and recommends only frontier plans", () => {
+  const workload: ValidWorkload = {
+    ...sample,
+    model: "gpt-6.3-astra",
+    quality: "Must stay frontier",
+  };
+
+  assert.equal(workloadSchema.safeParse(workload).success, true);
+
+  const result = optimizeWorkload(workload);
+
+  assert.ok(result.plans.length > 0);
+  assert.equal(result.bestRoutingPlan, null);
+
+  const eligibleIds = new Set([
+    workload.model,
+    ...getModelAlternatives(workload).map(
+      (option) => option.model.id
+    ),
+  ]);
+
+  assert.ok(
+    result.plans.every(
+      (plan) => eligibleIds.has(plan.targetModel.id)
+    )
+  );
+});

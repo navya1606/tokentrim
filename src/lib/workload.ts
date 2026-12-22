@@ -1,4 +1,5 @@
-﻿import { z } from "zod";
+import { isModelEligible } from "./modelTiers";
+import { z } from "zod";
 import { getModelById } from "./models";
 
 export const workloadSchema = z.object({
@@ -50,6 +51,22 @@ export const workloadSchema = z.object({
     });
 
     return;
+  }
+
+  if (
+    workload.quality === "Must stay frontier" &&
+    !isModelEligible(
+      model.id,
+      workload.task,
+      workload.quality
+    )
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["quality"],
+      message:
+        "Your current model is below the frontier tier for this task. Review your current model or select a different quality requirement.",
+    });
   }
 
   if (
