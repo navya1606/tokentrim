@@ -483,3 +483,16 @@ estimated monthly costs and potential savings.
 
 Public reports exclude contact information. Anyone with the
 report link can view the saved workload and savings estimates.
+
+## Model Comparison and Trade-offs
+
+TokenTrim compares eligible models using their list prices,
+task-specific quality tiers and estimated costs after applicable
+caching and batch discounts.
+
+Each alternative explains provider migration requirements and
+potential optimization benefits. This helps users understand
+why the model with the lowest list price may differ from the
+lowest-cost optimized recommendation.
+
+![Model comparison and trade-offs](docs/screenshots/model-comparison.png)
