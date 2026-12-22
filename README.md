@@ -329,3 +329,20 @@ B.Tech - Computer Science and Business Systems
 R.V.R. & J.C. College of Engineering
 
 [GitHub](https://github.com/navya1606)
+
+## Lighthouse Performance Audit
+
+TokenTrim was tested on the production deployment using
+Google PageSpeed Insights in mobile mode on December 22, 2026.
+
+| Category | Score |
+|---|---:|
+| Performance | 100/100 |
+| Accessibility | 100/100 |
+| Best Practices | 100/100 |
+| SEO | 100/100 |
+
+![TokenTrim mobile Lighthouse audit](docs/screenshots/lighthouse-mobile.png)
+
+[View the original PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-tokentrim-red-vercel-app/6nhykmti2bq0lsu551tyvj?form_factor=mobile)
+
