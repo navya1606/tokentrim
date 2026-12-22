@@ -16,63 +16,54 @@ These are recommendation heuristics, not measured benchmark scores.
 
 ## Task Suitability Matrix
 
-| Model | Chat | Extraction | Summary | Code | RAG | Agentic | Rationale |
-|---|---:|---:|---:|---:|---:|---:|---|
-| GPT-6.3 Astra | 3 | 3 | 3 | 3 | 3 | 3 | Advanced general reasoning |
-| GPT-6.2 Sol | 2 | 2 | 2 | 2 | 2 | 2 | Everyday reasoning and coding |
-| GPT-6.1 Terra | 2 | 2 | 2 | 2 | 2 | 1 | Scoped tasks and summarisation |
-| GPT-6 Luna | 1 | 2 | 1 | 0 | 1 | 0 | Routine bounded tasks |
-| Claude Fable 5.2 | 3 | 3 | 3 | 3 | 3 | 3 | Advanced reasoning |
-| Claude Opus 5.5 | 2 | 2 | 2 | 3 | 2 | 3 | Complex coding and agents |
-| Claude Sonnet 5.5 | 2 | 2 | 2 | 2 | 2 | 2 | Balanced general workloads |
-| Claude Haiku 5.5 | 1 | 2 | 1 | 0 | 1 | 0 | High-volume extraction |
-| Gemini 4 Carbon | 3 | 3 | 3 | 3 | 3 | 3 | Advanced reasoning |
-| Gemini 4 Hydrogen | 2 | 2 | 2 | 2 | 2 | 2 | Everyday coding and agents |
-| Gemini 3.5 Flash-Lite | 1 | 2 | 2 | 0 | 1 | 0 | Efficient high-volume processing |
-| Mistral Large 4 | 2 | 2 | 2 | 2 | 2 | 2 | General reasoning and coding |
-| Mistral 5 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Balanced speed and capability |
-| Mistral 5 Nano | 1 | 1 | 1 | 0 | 1 | 0 | Lightweight workloads |
-| Ministral 3 (3B) | 1 | 1 | 1 | 0 | 0 | 0 | Small, bounded tasks |
-| DeepSeek V4 Pro | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and coding |
-| DeepSeek V4.1 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Efficient reasoning and agent tasks |
-| Kimi K3.1 Pro | 2 | 2 | 2 | 2 | 2 | 2 | Long-horizon coding and research |
-| GLM-5.3 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and agentic coding |
-| Qwen3.5 9B | 1 | 1 | 1 | 0 | 1 | 0 | Compact general-purpose model |
+| Model | Chat | Extraction | Summary | Code | RAG | Agentic | Rationale | Source |
+|---|---:|---:|---:|---:|---:|---:|---| --- |
+| GPT-6.3 Astra | 3 | 3 | 3 | 3 | 3 | 3 | Advanced general reasoning | [Provider](https://developers.openai.com/api/docs/guides/model-selection) |
+| GPT-6.2 Sol | 2 | 2 | 2 | 2 | 2 | 2 | Everyday reasoning and coding | [Provider](https://developers.openai.com/api/docs/guides/model-selection) |
+| GPT-6.1 Terra | 2 | 2 | 2 | 2 | 2 | 1 | Scoped tasks and summarisation | [Provider](https://developers.openai.com/api/docs/guides/model-selection) |
+| GPT-6 Luna | 1 | 2 | 1 | 0 | 1 | 0 | Routine bounded tasks | [Provider](https://developers.openai.com/api/docs/guides/model-selection) |
+| Claude Fable 5.2 | 3 | 3 | 3 | 3 | 3 | 3 | Advanced reasoning | [Provider](https://platform.claude.com/docs/en/models/overview) |
+| Claude Opus 5.5 | 2 | 2 | 2 | 3 | 2 | 3 | Complex coding and agents | [Provider](https://platform.claude.com/docs/en/models/opus-5-5/overview) |
+| Claude Sonnet 5.5 | 2 | 2 | 2 | 2 | 2 | 2 | Balanced general workloads | [Provider](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) |
+| Claude Haiku 5.5 | 1 | 2 | 1 | 0 | 1 | 0 | High-volume extraction | [Provider](https://platform.claude.com/docs/en/models/overview) |
+| Gemini 4 Carbon | 3 | 3 | 3 | 3 | 3 | 3 | Advanced reasoning | [Provider](https://aistudio.google.com/docs/models/gemini-4-carbon) |
+| Gemini 4 Hydrogen | 2 | 2 | 2 | 2 | 2 | 2 | Everyday coding and agents | [Provider](https://aistudio.google.com/docs/models/gemini-4-hydrogen) |
+| Gemini 3.5 Flash-Lite | 1 | 2 | 2 | 0 | 1 | 0 | Efficient high-volume processing | [Provider](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) |
+| Mistral Large 4 | 2 | 2 | 2 | 2 | 2 | 2 | General reasoning and coding | [Provider](https://docs.mistral.ai/models/mistral-large-4-0) |
+| Mistral 5 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Balanced speed and capability | [Provider](https://docs.mistral.ai/models/mistral-5-flash) |
+| Mistral 5 Nano | 1 | 1 | 1 | 0 | 1 | 0 | Lightweight workloads | [Provider](https://docs.mistral.ai/models/mistral-5-nano) |
+| Ministral 3 (3B) | 1 | 1 | 1 | 0 | 0 | 0 | Small, bounded tasks | [Provider](https://docs.mistral.ai/models/ministral-3-3b-25-12) |
+| DeepSeek V4 Pro | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and coding | [Provider](https://api-docs.deepseek.com/news/news260813/) |
+| DeepSeek V4.1 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Efficient reasoning and agent tasks | [Provider](https://api-docs.deepseek.com/news/news261214/) |
+| Kimi K3.1 Pro | 2 | 2 | 2 | 2 | 2 | 2 | Long-horizon coding and research | [Provider](https://www.together.ai/blog/kimi-k3-1-pro-api) |
+| GLM-5.3 Flash | 2 | 2 | 2 | 2 | 2 | 2 | Reasoning and agentic coding | [Provider](https://www.together.ai/models/glm-5-3-flash) |
+| Qwen3.5 9B | 1 | 1 | 1 | 0 | 1 | 0 | Compact general-purpose model | [Provider](https://www.together.ai/models/qwen3-5-9b) |
 
-## Official Evidence Sources
+## How to read the ratings
 
-### OpenAI
-https://developers.openai.com/api/docs/guides/model-selection
+The linked pages describe model capabilities. I assigned the six task
+ratings using the following rules. Each row links to the evidence for
+the model as a whole. The numbers are my judgment, and I have not
+run a controlled comparison on customer data.
 
-### Anthropic
-https://platform.claude.com/docs/en/models/overview
-
-### Google Gemini
-https://aistudio.google.com/docs/choosing-a-model
-
-https://aistudio.google.com/docs/models/gemini-4-hydrogen
-
-### Mistral
-https://docs.mistral.ai/models
-
-### DeepSeek
-https://api-docs.deepseek.com/news/news260813/
-
-https://api-docs.deepseek.com/news/news261214/
-
-### Together AI
-https://www.together.ai/blog/kimi-k3-1-pro-api
-
-https://www.together.ai/models/glm-5-3-flash
-
-https://www.together.ai/models/qwen3-5-9b
+- For chat and summaries, I use tier 2 for general-purpose language
+  work. I reserve tier 3 for models positioned for demanding reasoning.
+- Extraction can be narrow and easy to check against a schema. I rate
+  some smaller models higher here than on open-ended chat.
+- For code and multi-step tasks, I look for evidence of coding,
+  tool use and sustained reasoning. This explains the higher scores
+  for Opus 5.5 on those tasks.
+- For RAG, I consider whether the model can answer from supplied
+  context. Retrieval quality and citation accuracy need separate tests.
+- A zero means I excluded that model from recommendations for the task.
+  It does not establish that the model cannot perform the task.
 
 ## Quality Requirements
 
 - Must stay frontier: minimum tier 3.
 - Good enough is fine: minimum tier 2.
 - Cheapest that works: minimum tier 1 for simpler tasks.
-- Coding, RAG and agentic tasks require at least tier 2.
+- For the cheapest option, coding, RAG and agentic tasks require at least tier 2.
 
 ## Limitations
 
@@ -83,7 +74,6 @@ https://www.together.ai/models/qwen3-5-9b
   before migrating production traffic.
 - Model quality and pricing are maintained separately.
 - No independent model benchmark testing was performed.
-
 
 ## Model Availability Review — 2026-12-22
 
