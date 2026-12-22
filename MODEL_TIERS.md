@@ -100,3 +100,17 @@ quality because a previously supported model may become
 unavailable through a particular hosting provider.
 
 Source: https://www.together.ai/models/glm-5-3-flash
+
+## Frontier Requirement Enforcement
+
+When "Must stay frontier" is selected, the current model
+must have a Tier 3 rating for the selected task.
+
+For example, GPT-6.2 Sol is rated Tier 2 for Chat and
+therefore fails this validation. GPT-6.3 Astra is rated
+Tier 3 for Chat and passes.
+
+Users receive a validation message explaining the conflict.
+They can review their current model or quality requirement.
+
+Partial routing is disabled for frontier workloads.

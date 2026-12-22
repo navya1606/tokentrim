@@ -93,7 +93,7 @@ assumptions instead of asking an LLM to perform financial arithmetic.
 
 ## Example Savings Calculation
 
-The following example comes from a saved TokenTrim report.
+The following example comes from a historical TokenTrim report generated before the December 22 pricing registry update.
 
 | Metric | Value |
 |---|---:|
@@ -287,13 +287,13 @@ sensitive customer information into workload descriptions.
 
 ## Testing
 
-The current automated test suite contains 16 tests.
+The current automated test suite contains 18 tests.
 
 | Category | Tests |
 |---|---:|
-| Cost engine | 10 |
+| Cost engine | 12 |
 | AI intake validation | 6 |
-| Total | 16 |
+| Total | 18 |
 
 See [TESTS.md](TESTS.md) for individual test cases and execution
 instructions.

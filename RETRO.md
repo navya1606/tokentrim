@@ -215,7 +215,7 @@ development window.
 ### Code Quality - 7/10
 
 I separated pricing, optimization logic, validation, server
-operations and interface components, with 16 automated tests
+operations and interface components, with 18 automated tests
 covering important calculation and validation scenarios.
 Additional integration tests and cleanup of unused email code
 would improve maintainability.

@@ -225,3 +225,31 @@ Mistral 5 Flash remained the best optimized strategy at
 approximately $29.83 per month after eligible optimizations.
 
 ESLint, TypeScript validation and the production build also passed.
+
+## Frontier Quality Regression Tests
+
+Verified on December 22, 2026.
+
+Two additional automated tests were introduced after
+identifying a quality validation gap in the optimizer.
+
+| Test | Expected behaviour | Result |
+|---|---|---|
+| Non-frontier current model | Reject GPT-6.2 Sol for frontier Chat workloads | Pass |
+| Eligible frontier current model | Accept GPT-6.3 Astra, preserve eligible plans and disable routing | Pass |
+
+### Latest automated verification
+
+| Category | Tests | Passed |
+|---|---:|---:|
+| Cost engine and workload validation | 12 | 12 |
+| AI intake validation | 6 | 6 |
+| Total | 18 | 18 |
+
+- ESLint passed.
+- TypeScript validation passed.
+- All 18 automated tests passed.
+- Production build passed.
+
+Earlier verification records reflect the automated test
+suite available at the time of each verification.

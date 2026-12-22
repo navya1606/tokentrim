@@ -327,7 +327,7 @@ npm test
 npm run build
 ```
 
-The automated test suite currently contains 16 tests covering cost
+The automated test suite currently contains 18 tests covering cost
 calculations, optimization strategies and intake validation.
 
 Manual testing supplements these checks for deployment behaviour,
@@ -388,3 +388,18 @@ reservation mechanism would be required.
 
 Reference: https://ai.google.dev/gemini-api/docs/billing
 
+### Frontier quality validation
+
+Workload validation checks whether the current model meets
+the selected frontier quality requirement for its task.
+
+When a user selects "Must stay frontier" with a model below
+Tier 3, validation returns an actionable quality error before
+the optimizer evaluates recommendations.
+
+This prevents the optimizer from recommending retention of
+an incompatible current model. Eligible frontier workloads
+continue through normal optimization without partial routing.
+
+The quality tiers remain documented heuristics and should
+be validated against real workloads before deployment.
