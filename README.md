@@ -1,36 +1,331 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# TokenTrim
+
+### Spend less on AI. Make every token count.
+
+[Live Application](https://tokentrim-red.vercel.app/) |
+[Architecture](ARCHITECTURE.md) |
+[Testing](TESTS.md) |
+[Build Log](BUILD_LOG.md)
+
+TokenTrim is a free LLM cost optimization tool for developers,
+founders and engineering teams managing AI-powered applications.
+
+It analyzes token consumption, compares model pricing and identifies
+potential savings through model selection, prompt caching, batch
+processing and workload routing.
+
+Users can explore recommendations, download personalized PDF
+dashboards and share their results without creating an account.
+
+## Live Demo
+
+**Website:** https://tokentrim-red.vercel.app/
+
+**Repository:** https://github.com/navya1606/tokentrim
+
+## The Problem
+
+Teams building AI-powered applications often choose models during
+prototyping and continue using them as traffic grows.
+
+This can create unnecessary expenditure when:
+
+- Simple tasks use expensive reasoning models.
+- Repeated system instructions are billed at standard input rates.
+- Background processing uses real-time pricing.
+- Every request is routed to the same model regardless of complexity.
+
+TokenTrim helps teams explore these opportunities before changing
+their production infrastructure.
+
+## Features
+
+### Flexible workload configuration
+
+- Multiple workloads in a single calculation
+- Six supported provider categories
+- Monthly request volume and token consumption
+- Task-specific quality requirements
+- Repeated prompt and batch eligibility percentages
+- Persistent browser form state
+
+### AI-assisted workload extraction
+
+Describe an application in plain English and extract editable
+workload information using Gemini.
+
+Example:
+
+> We operate a customer support chatbot handling 40,000 requests
+> every month. Each request contains 4,000 input tokens and
+> generates 500 output tokens. Half of our prompt is repeated.
+
+The application validates extracted values and identifies inferred
+fields for user review.
+
+A secondary Gemini model handles eligible temporary failures.
+Local rule-based extraction and manual entry remain available
+when AI services are unavailable.
+
+### Deterministic cost optimization
+
+| Strategy | Purpose |
+|---|---|
+| Model comparison | Identify lower-cost eligible alternatives |
+| Prompt caching | Evaluate repeated input cost reductions |
+| Batch processing | Evaluate delayed processing discounts |
+| Model routing | Estimate savings from partial model switching |
+| Committed capacity | Explore Meterline's hypothetical 20% discount |
+
+The calculation engine uses published pricing and explicit
+assumptions instead of asking an LLM to perform financial arithmetic.
+
+### Personalized reports
+
+- Current and optimized monthly expenditure
+- Estimated annual savings
+- Potential cost reduction percentage
+- Individual workload recommendations
+- Alternative model comparisons
+- Downloadable PDF dashboard
+- Shareable public report URLs
+- Dynamic Open Graph and Twitter preview images
+
+## Example Savings Calculation
+
+The following example comes from a saved TokenTrim report.
+
+| Metric | Value |
+|---|---:|
+| Monthly requests | 40,000 |
+| Average input tokens | 4,000 |
+| Average output tokens | 500 |
+| Current monthly cost | $520.00 |
+| Optimized monthly cost | $33.40 |
+| Estimated monthly savings | $486.60 |
+| Estimated annual savings | $5,839.20 |
+| Potential cost reduction | 93.6% |
+
+These figures illustrate a specific workload and pricing snapshot.
+Actual savings depend on request characteristics, model quality,
+provider availability and implementation decisions.
+
+## Supported Providers
+
+- OpenAI
+- Anthropic
+- Google Gemini
+- Mistral
+- DeepSeek
+- Together AI
+
+Pricing references are maintained in
+[PRICING_SOURCES.md](PRICING_SOURCES.md).
+
+Model suitability assumptions are documented in
+[MODEL_TIERS.md](MODEL_TIERS.md).
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Next.js API routes |
+| Database | Supabase PostgreSQL |
+| AI intake | Google Gemini API |
+| Validation | Zod |
+| PDF generation | jsPDF |
+| Deployment | Vercel |
+| Continuous integration | GitHub Actions |
+| Testing | Node.js test runner and tsx |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 24, the version used during development
+- npm
+- Git
+- A configured Supabase project for backend features
+- A Gemini API key for AI-assisted extraction
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/navya1606/tokentrim.git
+cd tokentrim
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure environment variables
+
+Create a file named `.env.local` in the project root.
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_SECRET_KEY=your_supabase_secret_key
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+| Variable | Purpose |
+|---|---|
+| GEMINI_API_KEY | Server-side workload extraction |
+| SUPABASE_URL | Supabase project endpoint |
+| SUPABASE_SECRET_KEY | Server-side database access |
+| NEXT_PUBLIC_APP_URL | Public application base URL |
+
+Never commit real credentials to version control.
+
+The database-backed features require the reports and rate_limits
+tables and the check_rate_limit database function.
+
+Manual workload entry, deterministic calculations and local PDF
+generation do not require Gemini API calls.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Run quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-## Learn More
+On Windows PowerShell, use `npm.cmd` if script execution policies
+prevent `npm` from running.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+TokenTrim is deployed on Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To deploy a separate instance:
 
-## Deploy on Vercel
+1. Import the GitHub repository into Vercel.
+2. Select the Next.js framework preset.
+3. Configure the required environment variables.
+4. Configure the Supabase database and rate-limit function.
+5. Deploy the application.
+6. Set NEXT_PUBLIC_APP_URL to the production URL.
+7. Redeploy and verify application behaviour.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Decisions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1. Deterministic calculations over LLM-generated estimates
+
+I implemented financial calculations using TypeScript functions.
+This makes pricing assumptions reproducible and allows individual
+calculation strategies to be tested automatically.
+
+The trade-off is that pricing data and calculation rules require
+ongoing maintenance.
+
+### 2. Task-specific quality tiers
+
+I filtered recommendations according to workload type and quality
+requirements.
+
+This reduces the likelihood of recommending an unsuitable model
+solely because it has a lower price. The trade-off is that quality
+tiers involve judgment and cannot guarantee equivalent performance.
+
+### 3. Supabase-backed rate limiting
+
+I used PostgreSQL counters to share request limits across serverless
+instances.
+
+This avoided maintaining a separate rate-limit service, although it
+introduces database operations on protected requests.
+
+### 4. Multiple extraction paths
+
+Production testing exposed intermittent Gemini availability failures.
+
+I introduced a secondary Gemini model, bounded retries, local numeric
+extraction and manual input.
+
+This improves resilience while introducing additional validation
+and maintenance requirements.
+
+### 5. Client-side PDF generation
+
+I implemented PDF generation in the browser so users could retain
+their results without creating an account or waiting for email
+delivery.
+
+This reduces server-side processing and avoids sending additional
+contact information. The trade-off is that PDF rendering depends
+on browser capabilities and does not provide transactional email
+delivery.
+
+## Security and Privacy
+
+- No account is required to calculate savings.
+- AI API credentials are accessed on the server.
+- Incoming AI descriptions are validated.
+- Request limits protect backend endpoints.
+- Public reports exclude email and company information.
+- Anyone possessing a public report link can view its usage data.
+- PDF reports are generated in the browser.
+
+Users should avoid entering API keys, confidential prompts or
+sensitive customer information into workload descriptions.
+
+## Testing
+
+The current automated test suite contains 16 tests.
+
+| Category | Tests |
+|---|---:|
+| Cost engine | 10 |
+| AI intake validation | 6 |
+| Total | 16 |
+
+See [TESTS.md](TESTS.md) for individual test cases and execution
+instructions.
+
+## Known Limitations
+
+- Model pricing requires periodic updates.
+- Quality recommendations use documented heuristics.
+- AI extraction depends on external provider availability.
+- Local extraction supports a limited set of workload descriptions.
+- External transactional email delivery and lead capture are
+  currently disabled due to sender-domain restrictions.
+- The monetary ceiling of the LLM request budget requires further
+  verification against maximum billable usage.
+
+## Project Documentation
+
+| Document | Purpose |
+|---|---|
+| [Architecture](ARCHITECTURE.md) | System design and scaling |
+| [Build Log](BUILD_LOG.md) | Daily development progress |
+| [Model Tiers](MODEL_TIERS.md) | Model suitability assumptions |
+| [Pricing Sources](PRICING_SOURCES.md) | Pricing references |
+| [Prompts](PROMPTS.md) | AI extraction instructions |
+| [Tests](TESTS.md) | Automated and manual verification |
+
+## Author
+
+Navyasri Yarlagadda
+
+B.Tech - Computer Science and Business Systems
+
+R.V.R. & J.C. College of Engineering
+
+[GitHub](https://github.com/navya1606)
