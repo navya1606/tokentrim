@@ -1,4 +1,4 @@
-﻿# TokenTrim
+# TokenTrim
 
 ### Spend less on AI. Make every token count.
 
@@ -329,6 +329,65 @@ B.Tech - Computer Science and Business Systems
 R.V.R. & J.C. College of Engineering
 
 [GitHub](https://github.com/navya1606)
+
+
+## Product Screenshots
+
+### 1. Landing Page
+
+An overview of TokenTrim with an interactive entry point
+and an illustrative AI cost savings comparison.
+
+![TokenTrim homepage](docs/screenshots/homepage.png)
+
+### 2. AI-Powered Workload Extraction
+
+Users can describe their AI usage in plain English.
+Gemini extracts structured workload information for review.
+
+![AI extraction](docs/screenshots/ai-extraction.png)
+
+### 3. Structured Workload Review
+
+Extracted values remain editable, and inferred fields are
+highlighted for user verification.
+
+![Extracted workload](docs/screenshots/extracted-workload.png)
+
+### 4. Cost Optimization Results
+
+Compare current spending, optimized monthly costs,
+estimated annual savings and percentage reductions.
+
+![Optimization results](docs/screenshots/optimization-results.png)
+
+### 5. Savings Breakdown
+
+Explore the contribution of model switching, intelligent
+routing, prompt caching and batch processing.
+
+![Savings breakdown](docs/screenshots/savings-breakdown.png)
+
+### 6. Report Export and Sharing
+
+Users can download a personalized PDF dashboard or
+generate a shareable report link.
+
+![Report options](docs/screenshots/report-options.png)
+
+### 7. Shareable Savings Report
+
+A dedicated report page displays estimated savings,
+monthly cost comparisons and workload recommendations.
+
+![Shared report](docs/screenshots/shared-report.png)
+
+### 8. Downloadable PDF Dashboard
+
+A locally generated PDF summarizes spending, savings,
+cost comparisons and recommended optimization strategies.
+
+![PDF dashboard](docs/screenshots/pdf-dashboard.png)
 
 ## Lighthouse Performance Audit
 
