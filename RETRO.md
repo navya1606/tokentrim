@@ -1,4 +1,4 @@
-﻿# TokenTrim - Development Retrospective
+# TokenTrim - Development Retrospective
 
 ## 1. What was the hardest bug you encountered, and how did you find it?
 
@@ -94,54 +94,59 @@ approval or infrastructure that I do not control.
 
 ## 3. How did your intake prompt evolve?
 
-The intake feature converts informal descriptions of AI usage
-into structured workload information.
+The initial extraction prompt focused on identifying supported
+models, converting monthly usage and returning structured JSON.
+However, I discovered a significant weakness when testing
+natural-language percentages across multiple workloads.
 
-One challenge was deciding how the model should behave when
-the user provides incomplete information. A workload description
-may contain a model name and request volume while omitting
-the provider, quality requirement or caching percentage.
+I tested a customer support chatbot and an invoice extraction
+service together. The description included the following statements:
 
-One input I tested was:
+> Half of the input prompt is identical across requests.
 
-> We use GPT-6.2 Sol for chat with 40000 monthly requests,
-> 4000 input tokens and 500 output tokens.
+> Four out of every five invoices can be processed overnight.
 
-This input deliberately leaves several fields unspecified.
+The original implementation returned 0.5 for the repeated prompt
+percentage and 0.8 for batch eligibility.
 
-The tested implementation identified OpenAI as the provider,
-marked the provider as inferred and preserved the missing quality,
-caching and batch values as null.
+The application expected percentages on a scale of 0 to 100,
+so these values represented 0.5% and 0.8%, respectively.
 
-The prompt instructs the model to use supported model identifiers,
-distinguish supplied information from inferred values and avoid
-inventing missing usage numbers.
+The correct values were 50% and 80%.
 
-I also incorporated instructions to treat descriptions as data,
-ignore embedded attempts to change the extraction task and
-return structured JSON.
+Interestingly, both incorrect values passed schema validation
+because they were valid numbers within the permitted range.
+This exposed a semantic validation problem that ordinary
+range checks could not detect.
 
-The application validates responses independently using Zod.
-Automated tests reject invented model identifiers, mismatched
-providers, invalid percentages and unknown values incorrectly
-marked as inferred.
+I also noticed that the model selected frontier quality for both
+workloads despite the user never explicitly requiring it.
 
-I learned that prompt instructions alone cannot guarantee
-reliable structured data. Schema validation and editable
-review fields provide additional protection.
+I revised the system prompt to define the percentage scale,
+include fraction conversion examples, preserve explicitly stated
+fractional percentages and avoid unsupported quality assumptions.
 
-Production testing also exposed availability failures. I addressed
-these through bounded retries and local extraction rather than
-attributing service errors to prompt wording.
+I added instructions to keep workloads independent and distinguish
+current usage from future projections.
 
-One limitation of my development record is that I did not
-preserve a confirmed failing output from an earlier prompt
-version. The incomplete-input example above demonstrates the
-tested behaviour of the current implementation.
+After updating the prompt, I repeated the same test.
 
-In future iterations, I would maintain a versioned prompt
-evaluation dataset containing expected outputs, ambiguous inputs
-and recorded failures for comparison.
+The revised extraction returned 50% repeated content and 80%
+batch eligibility. Both quality fields remained unselected.
+The application correctly retained 15,000 current monthly invoices
+despite a future projection of 30,000.
+
+It also converted 2,000 daily conversations into 60,000 monthly
+requests and marked inferred fields for review.
+
+This experience taught me that structured output guarantees
+the shape of a response only when correctly enforced. It cannot
+guarantee that numerical values have been interpreted in the
+intended units.
+
+I would extend this approach through a versioned evaluation
+dataset containing fractions, ambiguous descriptions, multiple
+workloads and explicitly stated decimal percentages.
 
 ## 4. How did you use AI coding tools during development?
 
