@@ -73,3 +73,15 @@ variables and test the deployed application.
 **Stuck on:** Updating the pricing registry caused an existing test to fail because it expected the previous model's cost. I recalculated the expected value independently before updating the assertion. Transactional email delivery remains restricted by sender-domain configuration. I restored lead storage independently and made the email limitation explicit in the interface.
 
 **Tomorrow:** Complete the remaining customer conversations, document research findings, record the demonstration video, review all engineering and business deliverables against the assignment requirements and prepare the final submission.
+
+## Day 6 — 2026-12-23
+
+**Hours worked:** 3
+
+**Shipped today:** Completed the final engineering checks. ESLint, TypeScript validation, all 18 automated tests and the production build passed. Recorded the deployed application, prepared a narrated demonstration video and added the video link to the README.
+
+**Learned:** Preparing the demonstration helped me explain why the cheapest model at list price may differ from the best optimized recommendation. Showing the calculation and savings breakdown together makes the recommendation easier to understand.
+
+**Stuck on:** The initial voiceover sounded too harsh. I revised the narration using a softer AI-generated voice and reviewed the timing against the recorded workflow.
+
+**Tomorrow:** Review any feedback received after submission and prioritize improvements based on user needs.

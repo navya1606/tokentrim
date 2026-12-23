@@ -1,5 +1,16 @@
 # TokenTrim
 
+## Demo Video
+
+[Watch the TokenTrim demo on Google Drive](https://drive.google.com/file/d/17aJI7zWr3SahuA1hEYfy-PMGZ3uP_B4R/view?usp=sharing)
+
+The walkthrough demonstrates AI-assisted workload extraction,
+cost estimation, model comparisons, optimization strategies,
+PDF downloads and public report sharing.
+
+The demo uses an AI-generated voiceover.
+
+
 ### Spend less on AI. Make every token count.
 
 [Live Application](https://tokentrim-red.vercel.app/) |
